@@ -12,7 +12,7 @@ Heartbeat
 | order by Computer asc
 --------------------------------------------------------------------------
 Heartbeat
-| where TimeGenerated >= startofday(ago(19d))
+| where TimeGenerated >= startofday(ago(29d))
 | summarize Heartbeats=count() by Computer, Day=startofday(TimeGenerated)
 | extend DailyUptimeHours = min_of(24.0, Heartbeats * 5.0 / 60.0)
 | extend DailyDowntimeHours = 24.0 - DailyUptimeHours
@@ -27,8 +27,8 @@ Heartbeat
     | extend CurrentStatus=iff(LastHeartbeat >= ago(10m),"Running","Stopped")
 ) on Computer
 | extend
-    TotalDays = 20,
-    TotalDowntimeHours = round((20.0 * 24.0) - TotalUptimeHours, 2)
+    TotalDays = 30,
+    TotalDowntimeHours = round((30.0 * 24.0) - TotalUptimeHours, 2)
 | project
     VMName=Computer,
     CurrentStatus,
